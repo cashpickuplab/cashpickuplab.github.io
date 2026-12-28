@@ -5,6 +5,7 @@
   var E = window.SajuEngine;
   var LS_KEY = 'saju2027.profile.v1';
   var STORE_URL = 'https://www.latpeed.com/stores/XiasP';
+  var PRODUCT_URL = 'https://www.latpeed.com/products/FKHBS';
   var YEAR_MIN = 1920, YEAR_MAX = 2025;
   var PAD = function (n) { return String(n).padStart(2, '0'); };
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -419,7 +420,7 @@
         '<span class="lock-pill' + (locked ? '' : ' is-open') + '">' + (locked ? ICON_LOCK + ' 잠금' : '열림') + '</span>' +
       '</div>' +
       '<div class="report-card__body"' + (locked ? ' aria-hidden="true" inert' : '') + '>' + bodyHtml + '</div>' +
-      (locked ? '<button type="button" class="report-card__veil" data-open-paywall aria-label="' + title + ' 잠금 해제하고 전체 보기"><span class="veil-lock">' + ICON_LOCK_LG + '</span><span>잠금 해제하고 전체 보기</span></button>' : '') +
+      (locked ? '<button type="button" class="report-card__veil" data-open-paywall aria-label="' + title + ' 가이드북에서 보기"><span class="veil-lock">' + ICON_LOCK_LG + '</span><span>가이드북에서 보기</span></button>' : '') +
     '</article>';
   }
 
@@ -499,7 +500,7 @@
         (locked ? '<span class="lock-badge" id="lock-badge">' + ICON_LOCK + ' 잠금 상태</span>' : '<span class="lock-badge" id="lock-badge">전체 열람 중</span>') +
       '</div>' +
       '<h3 class="section-title">정밀 리포트</h3>' +
-      '<p class="premium-head__sub">' + esc(inp.topicLabel) + ' 궁금증에 맞춰 네 챕터를 정리했습니다. ' + (locked ? '잠금을 해제하면 12개월 캘린더와 개운 처방까지 모두 열립니다.' : '네 챕터와 12개월 캘린더가 모두 열려 있습니다.') + '</p>' +
+      '<p class="premium-head__sub">' + esc(inp.topicLabel) + ' 궁금증에 맞춰 네 챕터를 정리했습니다. ' + (locked ? '2027년 오행별 흐름과 12개월 체크리스트는 오픈 특가 5,900원 가이드북 PDF에서도 정리해 볼 수 있습니다.' : '네 챕터와 12개월 캘린더가 모두 열려 있습니다.') + '</p>' +
     '</div>';
 
     html += '<div class="premium-list">' +
@@ -530,9 +531,9 @@
   }
   function onSheetPay(e) {
     closeSheet();
-    showToast('오픈 특가 5,900원 결제 페이지 준비 중 — 스토어에서 먼저 만나보세요');
+    showToast('오픈 특가 5,900원 결제 페이지로 이동합니다.');
     if (!(e && e.target && e.target.closest && e.target.closest('a[href]'))) {
-      window.open(STORE_URL, '_blank', 'noopener');
+      window.open(PRODUCT_URL, '_blank', 'noopener');
     }
   }
 
