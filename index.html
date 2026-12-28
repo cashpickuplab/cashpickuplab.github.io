@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B16">
+<title>월급줍줍 랩 | 돈이 새는 곳을 막고, 돌려받을 돈을 찾아드립니다</title>
+<meta name="description" content="월급줍줍 랩의 무료 계산기 모음 — 2027 신년운세·정미년 정밀 사주, 2026 연말정산 1분 환급 진단, 그리고 엑셀·PDF 머니노트 템플릿 스토어.">
+<meta property="og:title" content="월급줍줍 랩">
+<meta property="og:description" content="2027 신년운세 정밀 사주 · 2026 연말정산 환급 진단 · 머니노트 템플릿 스토어">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='700' text-anchor='middle' fill='%23E0C48C' font-family='sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070B16;
+    --panel: #0E1526;
+    --panel-2: #131C30;
+    --ink: #F4EFE3;
+    --muted: #9AA5B8;
+    --gold: #E0C48C;
+    --gold-2: #F1DFB8;
+    --line: rgba(224, 196, 140, .22);
+    --green: #7BD8A4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(224, 196, 140, .12), transparent 60%),
+      radial-gradient(900px 500px at 100% 100%, rgba(38, 84, 160, .16), transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 44px 20px 56px; }
+  header { text-align: center; margin-bottom: 36px; }
+  .mark {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--gold); font-weight: 700; font-size: 14px; letter-spacing: .12em;
+    padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(224, 196, 140, .06);
+  }
+  h1 {
+    font-family: "Noto Serif KR", serif; font-weight: 900;
+    font-size: clamp(28px, 6vw, 40px); line-height: 1.35;
+    margin: 18px 0 10px; letter-spacing: -.02em;
+  }
+  h1 em { font-style: normal; color: var(--gold-2); }
+  header p { margin: 0 auto; max-width: 520px; color: var(--muted); font-size: 15px; }
+  .cards { display: grid; gap: 16px; }
+  .card {
+    position: relative; display: block; text-decoration: none; color: inherit;
+    background: linear-gradient(160deg, var(--panel-2), var(--panel));
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 20px; padding: 24px 22px 22px;
+    transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    box-shadow: 0 20px 40px -28px rgba(0, 0, 0, .9);
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--line); box-shadow: 0 24px 44px -24px rgba(224, 196, 140, .28); }
+  .card:active { transform: scale(.995); }
+  .card__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .tag {
+    font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
+    color: var(--gold); background: rgba(224, 196, 140, .1);
+    border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+  }
+  .tag--green { color: var(--green); background: rgba(123, 216, 164, .1); border-color: rgba(123, 216, 164, .3); }
+  .card h2 { margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .card__foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .07);
+  }
+  .price { font-size: 13.5px; color: var(--muted); }
+  .price b { color: var(--gold-2); font-size: 16px; margin-right: 4px; }
+  .price s { opacity: .55; margin-left: 6px; }
+  .go { display: inline-flex; align-items: center; gap: 6px; color: var(--gold-2); font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .go svg { width: 16px; height: 16px; }
+  .card--store { background: linear-gradient(160deg, rgba(224, 196, 140, .12), rgba(14, 21, 38, .9)); border-color: var(--line); }
+  footer { margin-top: 36px; text-align: center; color: #6E7A8F; font-size: 12.5px; }
+  footer strong { color: #9AA5B8; font-weight: 500; }
+  footer p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="mark">월급줍줍 랩</span>
+    <h1>새는 돈은 막고,<br>돌려받을 돈은 <em>줍줍</em>.</h1>
+    <p>생년월일시 하나로 보는 2027 신년운세, 연봉·카드·월세 6칸으로 보는 2026 연말정산 환급 진단, 그리고 엑셀·PDF 머니노트 템플릿까지.</p>
+  </header>
+
+  <main class="cards">
+    <a class="card" href="./saju-2027/">
+      <div class="card__top">
+        <span class="tag">2027 정미년 · 정밀 사주</span>
+        <span class="tag" style="color:#9AA5B8;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)">무료 맛보기</span>
+      </div>
+      <h2>2027 신년운세 · 정미년 정밀 사주</h2>
+      <p>60갑자 사주 원국 4기둥과 오행 밸런스, 2027 정미년 총운을 무료로 확인하고, 월별 재물·이직·연애·개운 루틴 4개 챕터로 이어지는 정밀 리포트.</p>
+      <div class="card__foot">
+        <span class="price">정밀 리포트 <b>오픈 특가 5,900원</b><s>정가 14,900원</s></span>
+        <span class="go">무료로 보기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <a class="card" href="./tax-refund-2026/">
+      <div class="card__top">
+        <span class="tag tag--green">2026년 귀속 세법 · 1분 진단</span>
+        <span class="tag" style="color:#9AA5B8;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)">무료 진단</span>
+      </div>
+      <h2>2026 연말정산 1분 환급 진단</h2>
+      <p>연봉·카드·월세·연금·부양가족만 넣으면 예상 환급액과 놓친 공제 항목을 바로 계산. 마음에 들면 금액 시뮬레이션·제출 서류·N잡 종합소득세까지 담은 맞춤 절세 처방전 3종.</p>
+      <div class="card__foot">
+        <span class="price">맞춤 절세 처방전 <b>1,900원</b></span>
+        <span class="go">무료 진단하기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <a class="card card--store" href="https://www.latpeed.com/stores/XiasP" target="_blank" rel="noopener noreferrer">
+      <div class="card__top">
+        <span class="tag">래피드 공식 스토어</span>
+      </div>
+      <h2>월급줍줍 랩 스토어 · 머니노트 템플릿</h2>
+      <p>2027 월급관리 자동 가계부, 연말정산 환급액 계산기, 순자산 트래커 등 바로 쓰는 엑셀·PDF 템플릿을 모았습니다.</p>
+      <div class="card__foot">
+        <span class="price">엑셀 · PDF 템플릿 <b>7,450원~</b></span>
+        <span class="go">스토어 둘러보기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </span>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    <p><strong>월급줍줍 랩</strong></p>
+    <p>사주 리포트는 전통 명리학 기반의 엔터테인먼트·참고용 콘텐츠이며, 연말정산 진단은 모의 추정치로 세무 자문이나 신고 대행을 대신하지 않습니다.</p>
+    <p>입력하신 정보는 브라우저에서만 계산되며 서버로 전송·저장되지 않습니다.</p>
+  </footer>
+</div>
+</body>
+</html>
