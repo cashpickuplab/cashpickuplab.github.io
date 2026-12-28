@@ -362,11 +362,21 @@
       lead = (mode === 'love'
         ? josa(B.name, '은', '는') + ' 감정을 먼저 드러내고, ' + josa(A.name, '은', '는') + ' 마음이 정리된 뒤에야 표현하는 편입니다. ' + josa(B.name, '의', '의') + ' 속도를 한 박자 늦추고 ' + josa(A.name, '이', '가') + ' 먼저 말해 주면 온도가 잘 맞습니다.'
         : josa(B.name, '은', '는') + ' 관계를 먼저 챙기고, ' + josa(A.name, '은', '는') + ' 기준과 결과를 먼저 봅니다. ' + josa(B.name, '이', '가') + ' 신뢰의 말을 먼저 건네고 ' + josa(A.name, '이', '가') + ' 결과로 답해 주면 서로의 안심이 커집니다.');
-    } else {
+    } else if (wa === wb) {
       headline = josa(A.name, '과', '와') + ' ' + B.name + ', ' + WARMTH_WORD[A.dayOh] + ' 온도가 닮아 편안한 결';
       lead = (mode === 'love'
         ? '두 사람 모두 감정을 ' + WARMTH_WORD[A.dayOh] + ' 온도로 표현하는 편이라, 서로의 표현 방식을 잘 이해합니다. 다만 둘 다 참는 편이면 서운함이 쌓이기 쉬우니, 작은 감정일 때 먼저 꺼내는 연습이 필요합니다.'
         : '두 사람 모두 신뢰를 비슷한 속도로 쌓는 편이라, 함께 일할 때 답답함이 적습니다. 다만 둘 다 말없이 지나가는 부분은 체크리스트로 남겨 확인하는 습관이 좋습니다.');
+    } else if (wa > wb) {
+      headline = josa(A.name, '의', '의') + ' ' + A.dayOh + '(' + mwa + '·' + WARMTH_WORD[A.dayOh] + ')가 ' + josa(B.name, '의', '의') + ' ' + B.dayOh + '(' + mwb + '·' + WARMTH_WORD[B.dayOh] + ') 온도를 한 칸 데워 주는 결';
+      lead = (mode === 'love'
+        ? josa(A.name, '이', '가') + ' 먼저 표현하고 ' + josa(B.name, '이', '가') + ' 한 박자 늦게 따라오는 정도라, 온도차가 크지 않아 서로 맞추기 편합니다. ' + josa(A.name, '은', '는') + ' 속도를 조금만 늦추고 ' + josa(B.name, '은', '는') + ' 먼저 한마디를 건네면 잘 맞습니다.'
+        : josa(A.name, '이', '가') + ' 관계의 온도를 먼저 데우고 ' + josa(B.name, '이', '가') + ' 차분히 신뢰로 따라오는 구조입니다. ' + josa(A.name, '은', '는') + ' 표현을 조금만 줄이고 ' + josa(B.name, '은', '는') + ' 먼저 마음을 열면 훨씬 빨리 가까워집니다.');
+    } else {
+      headline = josa(B.name, '의', '의') + ' ' + B.dayOh + '(' + mwb + '·' + WARMTH_WORD[B.dayOh] + ')가 ' + josa(A.name, '의', '의') + ' ' + A.dayOh + '(' + mwa + '·' + WARMTH_WORD[A.dayOh] + ') 온도를 한 칸 데워 주는 결';
+      lead = (mode === 'love'
+        ? josa(B.name, '이', '가') + ' 먼저 표현하고 ' + josa(A.name, '이', '가') + ' 한 박자 늦게 따라오는 정도라, 온도차가 크지 않아 서로 맞추기 편합니다. ' + josa(B.name, '은', '는') + ' 속도를 조금만 늦추고 ' + josa(A.name, '은', '는') + ' 먼저 한마디를 건네면 잘 맞습니다.'
+        : josa(B.name, '이', '가') + ' 관계의 온도를 먼저 데우고 ' + josa(A.name, '이', '가') + ' 차분히 신뢰로 따라오는 구조입니다. ' + josa(B.name, '은', '는') + ' 표현을 조금만 줄이고 ' + josa(A.name, '은', '는') + ' 먼저 마음을 열면 훨씬 빨리 가까워집니다.');
     }
 
     var tips = [];
@@ -454,7 +464,7 @@
       teaser: '역할 분담, 함께 잘 맞는 분야, 두 사람이 일할 때의 3가지 규칙',
       headline: headline,
       lead: lead,
-      scoreLabel: mode === 'love' ? '생활 합 궁합' : '업무 궁합',
+      scoreLabel: mode === 'love' ? '생활 궁합' : '업무 궁합',
       score: ws,
       aWork: { name: A.name, oh: A.dayOh, han: META[A.dayOh].han, dmTitle: A.dmTitle, text: A.profile.work, strength: A.dmStrength, caution: A.dmCaution, role: ra.role, roleLine: ra.line },
       bWork: { name: B.name, oh: B.dayOh, han: META[B.dayOh].han, dmTitle: B.dmTitle, text: B.profile.work, strength: B.dmStrength, caution: B.dmCaution, role: rb.role, roleLine: rb.line },
