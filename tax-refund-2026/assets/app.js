@@ -85,6 +85,8 @@
   var unlockedContent = $('unlocked-content');
   var lockPill = $('lock-pill');
   var paywallSub = $('paywall-sub');
+  var bottomPayBar = $('bottom-pay-bar');
+  var paywallSection = $('paywall');
 
   // ---------------------------------------------------------------------
   // 화면 전환
@@ -95,7 +97,58 @@
       views[key].classList.toggle('hidden', key !== name);
     });
     window.scrollTo(0, 0);
+    syncBottomPayBar();
   }
+
+  // ---------------------------------------------------------------------
+  // 하단 고정 결제 바 — 무료 결과를 읽는 동안에는 숨기고, 첫 번째 잠금
+  // 미리보기가 화면 하단에 다가올 때(is-visible) 부드럽게 나타났다가, 위로
+  // 다시 스크롤하면 다시 숨긴다.
+  // ---------------------------------------------------------------------
+  var paywallObserver = null;
+
+  function isLockedResult() {
+    return state.view === 'result' && !state.unlocked;
+  }
+
+  function payBarAnchor() {
+    return document.querySelector('#locked-stage .preview-row') || lockedStage || paywallSection;
+  }
+
+  function updateBottomPayBar() {
+    if (!bottomPayBar) return;
+    var show = false;
+    if (isLockedResult()) {
+      document.body.classList.add('has-bottom-pay-bar');
+      bottomPayBar.hidden = false;
+      var anchor = payBarAnchor();
+      if (anchor) show = anchor.getBoundingClientRect().top < window.innerHeight * 0.9;
+    } else {
+      document.body.classList.remove('has-bottom-pay-bar');
+      bottomPayBar.hidden = true;
+    }
+    bottomPayBar.classList.toggle('is-visible', show);
+  }
+
+  function watchPaywall() {
+    if (paywallObserver) { paywallObserver.disconnect(); paywallObserver = null; }
+    if (!isLockedResult()) return;
+    var anchor = payBarAnchor();
+    if (!anchor || typeof IntersectionObserver === 'undefined') return;
+    paywallObserver = new IntersectionObserver(function () {
+      updateBottomPayBar();
+    }, { root: null, rootMargin: '0px 0px -80px 0px', threshold: 0 });
+    paywallObserver.observe(anchor);
+  }
+
+  function syncBottomPayBar() {
+    if (isLockedResult()) watchPaywall();
+    else if (paywallObserver) { paywallObserver.disconnect(); paywallObserver = null; }
+    updateBottomPayBar();
+  }
+
+  window.addEventListener('scroll', updateBottomPayBar, { passive: true });
+  window.addEventListener('resize', updateBottomPayBar, { passive: true });
 
   // ---------------------------------------------------------------------
   // 입력 보조
@@ -454,6 +507,7 @@
     paywallSub.textContent = unlocked
       ? '맞춤 처방전 3종 전체가 열렸어요. 실제 서비스에서는 래피드 5호 결제 후 잠금이 해제돼요.'
       : '무료 진단에서 찾은 절세 여력을 금액 시뮬레이션·제출 서류·N잡 전략까지 구체적으로 풀어드려요.';
+    syncBottomPayBar();
   }
 
   function renderResult(res) {

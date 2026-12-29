@@ -51,24 +51,62 @@
       var el = document.getElementById('view-' + v);
       if (el) el.hidden = (v !== name);
     });
-    updateCta();
     window.scrollTo(0, 0);
+    updateCta();
+  }
+  function isLockedResult() {
+    return state.view === 'result' && !state.unlocked;
+  }
+  // 무료 결과를 읽는 동안에는 하단 결제 바를 숨기고, 첫 번째 잠금 챕터가 화면
+  // 하단에 다가올 때(is-visible) 부드럽게 나타났다가 위로 다시 스크롤하면 숨긴다.
+  var paywallObserver = null;
+  function payBarAnchor() {
+    return document.querySelector('#result-content .report-card.is-locked') || $('#premium-head');
+  }
+  function updatePayBar() {
+    var bottom = $('#bottom-cta');
+    if (!bottom) return;
+    if (!isLockedResult()) {
+      bottom.hidden = true;
+      bottom.classList.remove('is-visible');
+      return;
+    }
+    bottom.hidden = false;
+    var anchor = payBarAnchor();
+    var show = false;
+    if (anchor) show = anchor.getBoundingClientRect().top < window.innerHeight * 0.9;
+    bottom.classList.toggle('is-visible', show);
+  }
+  function watchPaywall() {
+    if (paywallObserver) { paywallObserver.disconnect(); paywallObserver = null; }
+    var anchor = payBarAnchor();
+    if (!anchor || typeof IntersectionObserver === 'undefined') return;
+    paywallObserver = new IntersectionObserver(function () {
+      updatePayBar();
+    }, { root: null, rootMargin: '0px 0px -80px 0px', threshold: 0 });
+    paywallObserver.observe(anchor);
   }
   function updateCta() {
-    var lockedResult = state.view === 'result' && !state.unlocked;
-    var bottom = $('#bottom-cta');
-    if (bottom) bottom.hidden = !lockedResult;
+    var lockedResult = isLockedResult();
     document.body.classList.toggle('has-bottom-cta', lockedResult);
+    if (lockedResult) watchPaywall();
+    else if (paywallObserver) { paywallObserver.disconnect(); paywallObserver = null; }
+    updatePayBar();
     updateTopCta();
   }
   function updateTopCta() {
-    var showTop = state.view === 'result' && !state.unlocked && window.scrollY > 360;
+    var bottom = $('#bottom-cta');
+    var showTop = isLockedResult() && !!(bottom && bottom.classList.contains('is-visible'));
     var top = $('#top-cta');
     if (top) top.hidden = !showTop;
     var bar = $('#topbar');
     if (bar) bar.style.visibility = showTop ? 'hidden' : '';
   }
-  window.addEventListener('scroll', updateTopCta, { passive: true });
+  window.addEventListener('scroll', function () {
+    updatePayBar();
+    updateTopCta();
+  }, { passive: true });
+  window.addEventListener('resize', updatePayBar, { passive: true });
 
   // ─────────────────────────── form setup ───────────────────────────
   function buildSelectOptions() {
