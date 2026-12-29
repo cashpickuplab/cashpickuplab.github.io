@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════
-   2027 신년운세 · 정미년 정밀 사주 — 월급줍줍 랩
+   2027 신년운세 · 정미년 정밀 사주 — 백안의 사주
    Mobile-first (max 440px) · Deep navy + champagne gold
    ══════════════════════════════════════════════════════════ */
 :root {
@@ -217,6 +217,9 @@ body.has-bottom-cta .app { padding-bottom: 112px; }
 .steps p { font-size: 13px; line-height: 1.6; color: var(--muted); margin-top: 2px; }
 
 .footer { padding: 40px 22px 30px; text-align: center; border-top: 1px solid var(--line-soft); margin-top: 34px; }
+.footer__home { margin-bottom: 10px; }
+.footer__home a { display: inline-block; padding: 4px 2px; font-size: 12.5px; color: var(--gold); text-decoration: none; letter-spacing: .03em; border-bottom: 1px solid var(--line); }
+.footer__home a:hover { color: var(--gold-2); }
 .footer__brand { font-family: var(--serif); font-size: 15px; color: var(--gold-2); font-weight: 700; }
 .footer__brand span { color: var(--muted); font-weight: 400; font-size: 12px; }
 .footer__disc { margin-top: 10px; font-size: 11.5px; line-height: 1.65; color: var(--muted); }

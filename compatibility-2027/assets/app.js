@@ -499,7 +499,8 @@
     '</div>';
 
     html += '<footer class="footer">' +
-      '<p class="footer__brand">월급줍줍 랩 <span>· 2027 커플·파트너 궁합 리포트</span></p>' +
+      '<p class="footer__home"><a href="https://cashpickuplab.github.io/saju/">← 백안의 사주 홈</a></p>' +
+      '<p class="footer__brand">백안의 사주 <span>· 2027 커플·파트너 궁합 리포트</span></p>' +
       '<p class="footer__disc">본 서비스는 전통 명리학 기반의 엔터테인먼트·참고용 콘텐츠이며, 관계에 대한 전문 상담이나 의료·법률·투자 등 전문적 판단을 대신하지 않습니다.</p>' +
       '<p class="footer__privacy">입력하신 정보는 브라우저에서만 계산되며 서버로 전송·저장되지 않습니다.</p>' +
     '</footer>';
