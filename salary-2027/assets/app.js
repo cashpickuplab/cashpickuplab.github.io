@@ -193,7 +193,7 @@
   function monthCell(m) {
     return '<div class="month-cell">' +
       '<span class="month-cell__m">' + m.month + '월</span>' +
-      '<b>' + E.comma(Math.round(m.net / 10000) / 10) + '만</b>' +
+      '<b>' + (Math.round(m.net / 1000) / 10).toFixed(1) + '만</b>' +
       '<small>누적 ' + E.toMan(m.cumulative) + '만</small>' +
     '</div>';
   }
