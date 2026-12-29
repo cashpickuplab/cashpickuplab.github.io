@@ -109,13 +109,15 @@
   }
   .card p { margin: 0; color: var(--muted); font-size: 14.5px; word-break: keep-all; }
   .card__foot {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
     margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-soft);
   }
-  .price { font-size: 13.5px; color: var(--muted); }
-  .price b { color: var(--gold-2); font-size: 16px; margin-right: 4px; }
-  .price s { opacity: .55; margin-left: 6px; }
-  .go { display: inline-flex; align-items: center; gap: 6px; color: var(--gold-2); font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .go {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; padding: 11px 16px; border: 1px solid var(--line); border-radius: 12px;
+    background: rgba(198, 161, 91, .08);
+    color: var(--gold-2); font-weight: 700; font-size: 14.5px; white-space: nowrap;
+  }
   .go svg { width: 16px; height: 16px; }
 
   footer { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line-soft); text-align: center; color: #7E7666; font-size: 12.5px; }
@@ -126,7 +128,6 @@
     .section-head h2 { font-size: 17px; }
     .card { padding: 22px 18px 20px; }
     .card h3 { font-size: 20px; }
-    .card__foot .price { flex: 1 1 100%; }
   }
 </style>
 </head>
@@ -143,7 +144,7 @@
     <section class="cat-section" data-cat="saju" aria-labelledby="sec-saju">
       <div class="section-head">
         <div class="section-head__row">
-          <h2 id="sec-saju">정밀 리포트</h2>
+          <h2 id="sec-saju">사주 · 궁합</h2>
           <span class="rule" aria-hidden="true"></span>
         </div>
         <p class="section-head__desc">2027 정미년 정밀 사주 · 커플·파트너 오행 궁합</p>
@@ -155,9 +156,8 @@
             <span class="tag tag--sub">무료 맛보기</span>
           </div>
           <h3>2027 정미년 정밀 사주</h3>
-          <p>60갑자 사주 원국 4기둥과 오행 밸런스, 2027 정미년 총운을 무료로 확인하고, 월별 재물·이직·연애·개운 루틴 4개 챕터로 이어지는 정밀 리포트.</p>
+          <p>생년월일시만 넣으면 60갑자 사주 원국 4기둥과 오행 밸런스, 2027 정미년 총운을 무료로 확인할 수 있어요. 월별 재물, 이직, 연애, 개운의 흐름이 궁금하다면 지금 확인해 보세요.</p>
           <div class="card__foot">
-            <span class="price">정밀 리포트 <b>오픈 특가 3,900원</b><s>정가 12,900원</s></span>
             <span class="go">무료로 보기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
@@ -170,9 +170,8 @@
             <span class="tag tag--sub">무료 맛보기</span>
           </div>
           <h3>2027 커플·파트너 오행 궁합</h3>
-          <p>두 사람의 생년월일시로 오행 비율과 일간 상생·상극, 일지의 合·沖을 대조해 궁합 점수와 2027 핵심 키워드를 계산. 감정·업무 시너지, 갈등을 피하는 법, 12개월 포인트까지 이어지는 궁합 리포트.</p>
+          <p>두 사람의 생년월일시로 오행 비율과 일간 상생·상극, 일지의 合·沖을 대조해 궁합 점수와 2027 핵심 키워드를 무료로 확인할 수 있어요. 감정·업무 시너지와 갈등을 피하는 법이 궁금하다면 지금 확인해 보세요.</p>
           <div class="card__foot">
-            <span class="price">궁합 가이드북 <b>오픈 특가 2,900원</b><s>정가 9,900원</s></span>
             <span class="go">무료로 보기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>

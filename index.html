@@ -95,13 +95,16 @@
   .card h3 { margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
   .card p { margin: 0; color: var(--muted); font-size: 14.5px; word-break: keep-all; }
   .card__foot {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
     margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .07);
   }
-  .price { font-size: 13.5px; color: var(--muted); }
-  .price b { color: var(--gold-2); font-size: 16px; margin-right: 4px; }
-  .price s { opacity: .55; margin-left: 6px; }
+  .card__foot--solo { justify-content: flex-end; }
   .go { display: inline-flex; align-items: center; gap: 6px; color: var(--gold-2); font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .go--full {
+    width: 100%; justify-content: center; padding: 11px 16px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: rgba(224, 196, 140, .08); font-size: 14.5px;
+  }
   .go svg { width: 16px; height: 16px; }
   .card--store { background: linear-gradient(160deg, rgba(224, 196, 140, .12), rgba(14, 21, 38, .9)); border-color: var(--line); }
   footer { margin-top: 36px; text-align: center; color: #6E7A8F; font-size: 12.5px; }
@@ -138,10 +141,9 @@
             <span class="tag tag--sub">무료 진단</span>
           </div>
           <h3>2026 연말정산 1분 환급 진단</h3>
-          <p>연봉·카드·월세·연금·부양가족만 넣으면 예상 환급액과 놓친 공제 항목을 바로 계산. 마음에 들면 금액 시뮬레이션·제출 서류·N잡 종합소득세까지 담은 맞춤 절세 처방전 3종.</p>
+          <p>연봉·카드·월세·연금·부양가족만 넣으면 예상 환급액과 놓친 공제 항목을 바로 계산해요. 1분 만에 내가 돌려받을 돈이 얼마인지 무료로 확인해 보세요.</p>
           <div class="card__foot">
-            <span class="price">맞춤 절세 처방전 <b>1,900원</b></span>
-            <span class="go">무료 진단하기
+            <span class="go go--full">무료 진단하기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
           </div>
@@ -153,10 +155,9 @@
             <span class="tag tag--sub">무료 진단</span>
           </div>
           <h3>2027 연봉 실수령액 · N잡 세금 · 건보료 시뮬레이터</h3>
-          <p>연봉과 부양가족, N잡 소득만 넣으면 2027년 예상 연·월 실수령액과 4대보험·소득세 공제 내역을 바로 계산. N잡이 있으면 5월 종합소득세와 건보료 추가 부담까지 확인하고, 연봉협상 카드·절세 체크리스트가 담긴 가이드북으로 이어집니다.</p>
+          <p>연봉과 부양가족, N잡 소득만 넣으면 2027년 예상 연·월 실수령액과 4대보험·소득세 공제 내역을 바로 계산해요. N잡이 있다면 5월 종합소득세와 건보료 추가 부담까지 무료로 확인해 보세요.</p>
           <div class="card__foot">
-            <span class="price">연봉 실수령 가이드북 <b>오픈 특가 1,900원</b><s>정가 9,900원</s></span>
-            <span class="go">무료로 보기
+            <span class="go go--full">무료로 보기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
           </div>
@@ -179,8 +180,7 @@
           </div>
           <h3>월급줍줍 랩 스토어 · 머니노트 템플릿</h3>
           <p>2027 월급관리 자동 가계부, 연말정산 환급액 계산기, 순자산 트래커 등 바로 쓰는 엑셀·PDF 템플릿을 모았습니다.</p>
-          <div class="card__foot">
-            <span class="price">엑셀 · PDF 템플릿 <b>7,450원~</b></span>
+          <div class="card__foot card__foot--solo">
             <span class="go">스토어 둘러보기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
             </span>
