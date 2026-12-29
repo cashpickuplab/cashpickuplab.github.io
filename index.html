@@ -61,7 +61,11 @@
     margin: 18px 0 10px; letter-spacing: -.02em;
   }
   h1 em { font-style: normal; color: var(--gold-2); }
-  header p { margin: 0 auto; max-width: 520px; color: var(--muted); font-size: 15px; }
+  header p {
+    margin: 0 auto; max-width: 560px; color: var(--muted);
+    font-size: clamp(13px, 3.6vw, 15.5px); line-height: 1.7;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
 
   /* 카테고리 탭 */
   .tabs {
@@ -150,7 +154,7 @@
   <header>
     <span class="mark">월급줍줍 랩</span>
     <h1>새는 돈은 막고,<br>돌려받을 돈은 <em>줍줍</em>.</h1>
-    <p>연봉 하나로 보는 2027 실수령액·N잡 세금·건보료, 생년월일시로 보는 2027 신년운세, 연봉·카드·월세 6칸으로 보는 2026 연말정산 환급 진단, 두 사람의 생년월일시로 보는 2027 커플·파트너 오행 궁합, 그리고 엑셀·PDF 머니노트 템플릿까지.</p>
+    <p class="hero-sub">사주·궁합부터 연말정산·연봉 실수령까지<br>1분 만에 무료로 확인해 보세요.</p>
   </header>
 
   <nav class="tabs" id="category-tabs" aria-label="서비스 카테고리">
