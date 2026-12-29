@@ -13,6 +13,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;900&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var p = new URLSearchParams(window.location.search);
+    var t = (p.get('tab') || p.get('cat') || '').toLowerCase();
+    if (t === 'saju') document.documentElement.setAttribute('data-tab', 'saju');
+    else if (t === 'tax') document.documentElement.setAttribute('data-tab', 'tax');
+    else document.documentElement.setAttribute('data-tab', 'all');
+  })();
+</script>
 <style>
   :root {
     --bg: #070B16;
@@ -39,7 +48,7 @@
     line-height: 1.6;
   }
   .wrap { max-width: 860px; margin: 0 auto; padding: 44px 20px 56px; }
-  header { text-align: center; margin-bottom: 36px; }
+  header { text-align: center; margin-bottom: 24px; }
   .mark {
     display: inline-flex; align-items: center; gap: 8px;
     color: var(--gold); font-weight: 700; font-size: 14px; letter-spacing: .12em;
@@ -53,6 +62,47 @@
   }
   h1 em { font-style: normal; color: var(--gold-2); }
   header p { margin: 0 auto; max-width: 520px; color: var(--muted); font-size: 15px; }
+
+  /* 카테고리 탭 */
+  .tabs {
+    display: flex; gap: 6px; justify-content: center;
+    width: fit-content; max-width: 100%; margin: 0 auto 6px; padding: 5px;
+    background: rgba(14, 21, 38, .82);
+    border: 1px solid var(--line); border-radius: 999px;
+    box-shadow: 0 16px 32px -24px rgba(0, 0, 0, .9);
+  }
+  .tab {
+    appearance: none; -webkit-appearance: none;
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    font: inherit; font-size: 14px; font-weight: 500; line-height: 1.2;
+    padding: 9px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    transition: color .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .tab:hover { color: var(--gold-2); }
+  .tab:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+  .tab.is-active, .tab[aria-pressed="true"] {
+    color: #17120A; font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-2), var(--gold));
+    box-shadow: 0 8px 18px -12px rgba(224, 196, 140, .65);
+  }
+
+  /* 카테고리 섹션 */
+  .cat-section { margin-top: 34px; }
+  .cat-section[hidden] { display: none !important; }
+  html[data-tab="saju"] .cat-section:not([data-cat="saju"]),
+  html[data-tab="tax"] .cat-section:not([data-cat="tax"]) { display: none; }
+  .section-head { margin: 0 2px 14px; }
+  .section-head__row { display: flex; align-items: center; gap: 12px; }
+  .section-head h2 {
+    margin: 0; font-family: "Noto Serif KR", serif; font-weight: 700;
+    font-size: 19px; letter-spacing: -.01em; color: var(--gold-2); white-space: nowrap;
+  }
+  .section-head .rule {
+    flex: 1; height: 1px; min-width: 16px;
+    background: linear-gradient(90deg, rgba(224, 196, 140, .42), rgba(224, 196, 140, .04));
+  }
+  .section-head__desc { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+
   .cards { display: grid; gap: 16px; }
   .card {
     position: relative; display: block; text-decoration: none; color: inherit;
@@ -64,17 +114,17 @@
   }
   .card:hover { transform: translateY(-2px); border-color: var(--line); box-shadow: 0 24px 44px -24px rgba(224, 196, 140, .28); }
   .card:active { transform: scale(.995); }
-  .card__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .card__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
   .tag {
     font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
     color: var(--gold); background: rgba(224, 196, 140, .1);
     border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; white-space: nowrap;
   }
   .tag--green { color: var(--green); background: rgba(123, 216, 164, .1); border-color: rgba(123, 216, 164, .3); }
-  .card h2 { margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+  .card h3 { margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
   .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
   .card__foot {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .07);
   }
   .price { font-size: 13.5px; color: var(--muted); }
@@ -86,6 +136,13 @@
   footer { margin-top: 36px; text-align: center; color: #6E7A8F; font-size: 12.5px; }
   footer strong { color: #9AA5B8; font-weight: 500; }
   footer p { margin: 4px 0; }
+
+  @media (max-width: 480px) {
+    .tabs { gap: 4px; padding: 4px; }
+    .tab { font-size: 13px; padding: 8px 12px; }
+    .section-head h2 { font-size: 17px; }
+    .card { padding: 22px 18px 20px; }
+  }
 </style>
 </head>
 <body>
@@ -96,80 +153,119 @@
     <p>연봉 하나로 보는 2027 실수령액·N잡 세금·건보료, 생년월일시로 보는 2027 신년운세, 연봉·카드·월세 6칸으로 보는 2026 연말정산 환급 진단, 두 사람의 생년월일시로 보는 2027 커플·파트너 오행 궁합, 그리고 엑셀·PDF 머니노트 템플릿까지.</p>
   </header>
 
-  <main class="cards">
-    <a class="card" href="./saju-2027/">
-      <div class="card__top">
-        <span class="tag">2027 정미년 · 정밀 사주</span>
-        <span class="tag" style="color:#9AA5B8;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)">무료 맛보기</span>
-      </div>
-      <h2>2027 신년운세 · 정미년 정밀 사주</h2>
-      <p>60갑자 사주 원국 4기둥과 오행 밸런스, 2027 정미년 총운을 무료로 확인하고, 월별 재물·이직·연애·개운 루틴 4개 챕터로 이어지는 정밀 리포트.</p>
-      <div class="card__foot">
-        <span class="price">정밀 리포트 <b>오픈 특가 3,900원</b><s>정가 12,900원</s></span>
-        <span class="go">무료로 보기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-      </div>
-    </a>
+  <nav class="tabs" id="category-tabs" aria-label="서비스 카테고리">
+    <button type="button" class="tab is-active" data-tab="all" aria-pressed="true">전체</button>
+    <button type="button" class="tab" data-tab="saju" aria-pressed="false">🔮 사주·운세</button>
+    <button type="button" class="tab" data-tab="tax" aria-pressed="false">💰 세금·연봉</button>
+  </nav>
 
-    <a class="card" href="./tax-refund-2026/">
-      <div class="card__top">
-        <span class="tag tag--green">2026년 귀속 세법 · 1분 진단</span>
-        <span class="tag" style="color:#9AA5B8;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)">무료 진단</span>
+  <main id="service-list">
+    <section class="cat-section" data-cat="saju" aria-labelledby="sec-saju">
+      <div class="section-head">
+        <div class="section-head__row">
+          <h2 id="sec-saju">🔮 사주·운세</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <p class="section-head__desc">생년월일시로 보는 2027 정미년 정밀 사주 · 커플·파트너 오행 궁합</p>
       </div>
-      <h2>2026 연말정산 1분 환급 진단</h2>
-      <p>연봉·카드·월세·연금·부양가족만 넣으면 예상 환급액과 놓친 공제 항목을 바로 계산. 마음에 들면 금액 시뮬레이션·제출 서류·N잡 종합소득세까지 담은 맞춤 절세 처방전 3종.</p>
-      <div class="card__foot">
-        <span class="price">맞춤 절세 처방전 <b>1,900원</b></span>
-        <span class="go">무료 진단하기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-      </div>
-    </a>
+      <div class="cards">
+        <a class="card" data-service="saju-2027" href="./saju-2027/">
+          <div class="card__top">
+            <span class="tag">2027 정미년 · 정밀 사주</span>
+            <span class="tag" style="color:#9AA5B8;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)">무료 맛보기</span>
+          </div>
+          <h3>2027 신년운세 · 정미년 정밀 사주</h3>
+          <p>60갑자 사주 원국 4기둥과 오행 밸런스, 2027 정미년 총운을 무료로 확인하고, 월별 재물·이직·연애·개운 루틴 4개 챕터로 이어지는 정밀 리포트.</p>
+          <div class="card__foot">
+            <span class="price">정밀 리포트 <b>오픈 특가 3,900원</b><s>정가 12,900원</s></span>
+            <span class="go">무료로 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
 
-    <a class="card" href="./compatibility-2027/">
-      <div class="card__top">
-        <span class="tag">2027 정미년 · 커플·파트너 궁합</span>
-        <span class="tag" style="color:#9AA5B8;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)">무료 맛보기</span>
+        <a class="card" data-service="compatibility-2027" href="./compatibility-2027/">
+          <div class="card__top">
+            <span class="tag">2027 정미년 · 커플·파트너 궁합</span>
+            <span class="tag" style="color:#9AA5B8;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)">무료 맛보기</span>
+          </div>
+          <h3>2027 커플·파트너 오행 궁합 진단</h3>
+          <p>두 사람의 생년월일시로 오행 비율과 일간 상생·상극, 일지의 合·沖을 대조해 궁합 점수와 2027 핵심 키워드를 계산. 감정·업무 시너지, 갈등을 피하는 법, 12개월 포인트까지 이어지는 궁합 리포트.</p>
+          <div class="card__foot">
+            <span class="price">궁합 가이드북 <b>오픈 특가 2,900원</b><s>정가 9,900원</s></span>
+            <span class="go">무료로 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
       </div>
-      <h2>2027 커플·파트너 오행 궁합 진단</h2>
-      <p>두 사람의 생년월일시로 오행 비율과 일간 상생·상극, 일지의 合·沖을 대조해 궁합 점수와 2027 핵심 키워드를 계산. 감정·업무 시너지, 갈등을 피하는 법, 12개월 포인트까지 이어지는 궁합 리포트.</p>
-      <div class="card__foot">
-        <span class="price">궁합 가이드북 <b>오픈 특가 2,900원</b><s>정가 9,900원</s></span>
-        <span class="go">무료로 보기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-      </div>
-    </a>
+    </section>
 
-    <a class="card" href="./salary-2027/">
-      <div class="card__top">
-        <span class="tag tag--green">2027 연봉 · N잡 · 1분 진단</span>
-        <span class="tag" style="color:#9AA5B8;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)">무료 진단</span>
+    <section class="cat-section" data-cat="tax" aria-labelledby="sec-tax">
+      <div class="section-head">
+        <div class="section-head__row">
+          <h2 id="sec-tax">💰 세금·연봉</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <p class="section-head__desc">2026 연말정산 환급 진단 · 2027 연봉 실수령액·N잡 세금 시뮬레이터</p>
       </div>
-      <h2>2027 연봉 실수령액 · N잡 세금 · 건보료 시뮬레이터</h2>
-      <p>연봉과 부양가족, N잡 소득만 넣으면 2027년 예상 연·월 실수령액과 4대보험·소득세 공제 내역을 바로 계산. N잡이 있으면 5월 종합소득세와 건보료 추가 부담까지 확인하고, 연봉협상 카드·절세 체크리스트가 담긴 가이드북으로 이어집니다.</p>
-      <div class="card__foot">
-        <span class="price">연봉 실수령 가이드북 <b>오픈 특가 1,900원</b><s>정가 9,900원</s></span>
-        <span class="go">무료로 보기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-      </div>
-    </a>
+      <div class="cards">
+        <a class="card" data-service="tax-refund-2026" href="./tax-refund-2026/">
+          <div class="card__top">
+            <span class="tag tag--green">2026년 귀속 세법 · 1분 진단</span>
+            <span class="tag" style="color:#9AA5B8;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)">무료 진단</span>
+          </div>
+          <h3>2026 연말정산 1분 환급 진단</h3>
+          <p>연봉·카드·월세·연금·부양가족만 넣으면 예상 환급액과 놓친 공제 항목을 바로 계산. 마음에 들면 금액 시뮬레이션·제출 서류·N잡 종합소득세까지 담은 맞춤 절세 처방전 3종.</p>
+          <div class="card__foot">
+            <span class="price">맞춤 절세 처방전 <b>1,900원</b></span>
+            <span class="go">무료 진단하기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
 
-    <a class="card card--store" href="https://www.latpeed.com/stores/XiasP" target="_blank" rel="noopener noreferrer">
-      <div class="card__top">
-        <span class="tag">래피드 공식 스토어</span>
+        <a class="card" data-service="salary-2027" href="./salary-2027/">
+          <div class="card__top">
+            <span class="tag tag--green">2027 연봉 · N잡 · 1분 진단</span>
+            <span class="tag" style="color:#9AA5B8;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)">무료 진단</span>
+          </div>
+          <h3>2027 연봉 실수령액 · N잡 세금 · 건보료 시뮬레이터</h3>
+          <p>연봉과 부양가족, N잡 소득만 넣으면 2027년 예상 연·월 실수령액과 4대보험·소득세 공제 내역을 바로 계산. N잡이 있으면 5월 종합소득세와 건보료 추가 부담까지 확인하고, 연봉협상 카드·절세 체크리스트가 담긴 가이드북으로 이어집니다.</p>
+          <div class="card__foot">
+            <span class="price">연봉 실수령 가이드북 <b>오픈 특가 1,900원</b><s>정가 9,900원</s></span>
+            <span class="go">무료로 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
       </div>
-      <h2>월급줍줍 랩 스토어 · 머니노트 템플릿</h2>
-      <p>2027 월급관리 자동 가계부, 연말정산 환급액 계산기, 순자산 트래커 등 바로 쓰는 엑셀·PDF 템플릿을 모았습니다.</p>
-      <div class="card__foot">
-        <span class="price">엑셀 · PDF 템플릿 <b>7,450원~</b></span>
-        <span class="go">스토어 둘러보기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-        </span>
+    </section>
+
+    <section class="cat-section cat-section--store" data-cat="store" aria-labelledby="sec-store">
+      <div class="section-head">
+        <div class="section-head__row">
+          <h2 id="sec-store">🛍️ 스토어</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <p class="section-head__desc">래피드 공식 스토어 · 엑셀·PDF 머니노트 템플릿</p>
       </div>
-    </a>
+      <div class="cards">
+        <a class="card card--store" data-service="store" href="https://www.latpeed.com/stores/XiasP" target="_blank" rel="noopener noreferrer">
+          <div class="card__top">
+            <span class="tag">래피드 공식 스토어</span>
+          </div>
+          <h3>월급줍줍 랩 스토어 · 머니노트 템플릿</h3>
+          <p>2027 월급관리 자동 가계부, 연말정산 환급액 계산기, 순자산 트래커 등 바로 쓰는 엑셀·PDF 템플릿을 모았습니다.</p>
+          <div class="card__foot">
+            <span class="price">엑셀 · PDF 템플릿 <b>7,450원~</b></span>
+            <span class="go">스토어 둘러보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -178,5 +274,67 @@
     <p>입력하신 정보는 브라우저에서만 계산되며 서버로 전송·저장되지 않습니다.</p>
   </footer>
 </div>
+<script>
+  (function () {
+    var TABS = ['all', 'saju', 'tax'];
+    var tabButtons = Array.prototype.slice.call(document.querySelectorAll('#category-tabs .tab[data-tab]'));
+    var sections = Array.prototype.slice.call(document.querySelectorAll('.cat-section[data-cat]'));
+    var tabsEl = document.getElementById('category-tabs');
+
+    function readTabFromUrl() {
+      var p = new URLSearchParams(window.location.search);
+      var raw = (p.get('tab') || p.get('cat') || 'all').toLowerCase();
+      if (raw === 'saju' || raw === 'fortune' || raw === 'saju-fortune') return 'saju';
+      if (raw === 'tax' || raw === 'salary' || raw === 'tax-salary') return 'tax';
+      return 'all';
+    }
+
+    function writeUrl(tab) {
+      if (!window.history || !history.replaceState) return;
+      var url = new URL(window.location.href);
+      url.searchParams.delete('tab');
+      url.searchParams.delete('cat');
+      if (tab !== 'all') url.searchParams.set('tab', tab);
+      var qs = url.searchParams.toString();
+      history.replaceState(null, '', url.pathname + (qs ? '?' + qs : '') + url.hash);
+    }
+
+    function applyTab(tab, updateUrl) {
+      if (TABS.indexOf(tab) === -1) tab = 'all';
+      tabButtons.forEach(function (btn) {
+        var on = btn.getAttribute('data-tab') === tab;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('tabindex', on ? '0' : '-1');
+      });
+      sections.forEach(function (sec) {
+        var cat = sec.getAttribute('data-cat');
+        sec.hidden = !(tab === 'all' || cat === tab);
+      });
+      document.documentElement.setAttribute('data-tab', tab);
+      if (updateUrl) writeUrl(tab);
+    }
+
+    tabsEl.addEventListener('click', function (e) {
+      var btn = e.target.closest('.tab[data-tab]');
+      if (!btn) return;
+      applyTab(btn.getAttribute('data-tab'), true);
+    });
+
+    tabsEl.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var i = tabButtons.indexOf(document.activeElement);
+      if (i === -1) return;
+      e.preventDefault();
+      var next = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabButtons.length) % tabButtons.length;
+      tabButtons[next].focus();
+      applyTab(tabButtons[next].getAttribute('data-tab'), true);
+    });
+
+    window.addEventListener('popstate', function () { applyTab(readTabFromUrl(), false); });
+
+    applyTab(readTabFromUrl(), false);
+  })();
+</script>
 </body>
 </html>
