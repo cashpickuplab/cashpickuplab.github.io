@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B16">
+<title>2027 퇴직금 · 미사용 연차수당 · 퇴직소득세 1분 실수령 계산기 | 월급줍줍 랩</title>
+<meta name="description" content="입사일·퇴사일·월 급여만 넣으면 2027년 예상 퇴직금(세전·세후), 미사용 연차수당, 퇴사 전 핵심 체크를 30초 만에 계산합니다. IRP 이연 절세 시뮬레이션까지. 월급줍줍 랩.">
+<meta property="og:title" content="2027 퇴직금 · 미사용 연차수당 · 퇴직소득세 1분 실수령 계산기">
+<meta property="og:description" content="퇴사 전에 놓치는 돈 체크 — 예상 퇴직금·미사용 연차수당·퇴직소득세를 무료로 계산 → 2027 퇴직금 가이드북 PDF">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E%3Ctext x='32' y='44' font-size='32' font-weight='700' text-anchor='middle' fill='%23E0C48C' font-family='sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="page-bg" aria-hidden="true"></div>
+
+<div class="app" id="app">
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#" id="brand-home" aria-label="월급줍줍 랩 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/><text x="16" y="21.5" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="currentColor">₩</text></svg>
+      </span>
+      <span class="brand__name">월급줍줍 랩</span>
+    </a>
+    <span class="topbar__chip">2027 퇴직 · 연차수당</span>
+  </header>
+
+  <!-- ══════════ 1. 랜딩 ══════════ -->
+  <main id="view-landing" class="view">
+    <section class="hero">
+      <div class="hero__graphic" aria-hidden="true">
+        <svg viewBox="0 0 320 240" width="100%" height="100%">
+          <defs>
+            <radialGradient id="glowSev" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F1DFB8" stop-opacity=".28"/>
+              <stop offset="55%" stop-color="#D8B87C" stop-opacity=".10"/>
+              <stop offset="100%" stop-color="#D8B87C" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="goldSev" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFF3D6"/><stop offset="48%" stop-color="#E0C48C"/><stop offset="100%" stop-color="#9E7B45"/>
+            </linearGradient>
+          </defs>
+          <circle cx="160" cy="120" r="112" fill="url(#glowSev)"/>
+          <circle cx="160" cy="120" r="98" fill="none" stroke="url(#goldSev)" stroke-width="1" opacity=".45"/>
+          <circle cx="160" cy="120" r="80" fill="none" stroke="#D8B87C" stroke-width=".7" opacity=".35" stroke-dasharray="1 7" stroke-linecap="round"/>
+          <!-- 서류(퇴직금 명세서) -->
+          <rect x="98" y="62" width="80" height="104" rx="8" fill="none" stroke="url(#goldSev)" stroke-width="2.2" opacity=".8"/>
+          <path d="M112 86h52M112 100h52M112 114h34M112 128h44" stroke="#F1DFB8" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>
+          <path d="M112 148h30" stroke="#D8B87C" stroke-width="2" opacity=".8" stroke-linecap="round"/>
+          <!-- 동전 -->
+          <circle cx="212" cy="150" r="30" fill="none" stroke="url(#goldSev)" stroke-width="2.2" opacity=".8"/>
+          <circle cx="212" cy="150" r="22" fill="none" stroke="#D8B87C" stroke-width=".8" opacity=".55"/>
+          <text x="212" y="159" text-anchor="middle" font-family="'Noto Serif KR','Noto Serif CJK KR',serif" font-size="24" font-weight="600" fill="url(#goldSev)">₩</text>
+          <path d="M70 196h180" stroke="#D8B87C" stroke-width="1" opacity=".35"/>
+          <circle cx="56" cy="64" r="1.5" fill="#F1DFB8" opacity=".75"/>
+          <circle cx="272" cy="52" r="1.2" fill="#F1DFB8" opacity=".7"/>
+          <circle cx="284" cy="168" r="1.7" fill="#F1DFB8" opacity=".55"/>
+          <circle cx="44" cy="178" r="1.1" fill="#F1DFB8" opacity=".6"/>
+          <circle cx="226" cy="36" r="1" fill="#F1DFB8" opacity=".5"/>
+        </svg>
+      </div>
+
+      <p class="eyebrow">퇴사 · 이직 전 30초 점검</p>
+      <h1 class="hero__title">퇴직금 · 미사용 연차,<br>받기 전에<br><em>얼마인지</em> 보세요</h1>
+      <p class="hero__lead">입사일·퇴사일·월 급여만 넣으면<br class="pc-only"> 2027년 예상 퇴직금(세전·세후)과 미사용 연차수당을 30초 만에 계산해 드립니다.</p>
+      <button type="button" class="btn btn-primary btn--hero" id="hero-cta">
+        내 퇴직금 무료로 계산
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="hero__micro">약 30초 · 로그인 없음 · 입력 정보 서버 저장 없음</p>
+
+      <ul class="hero__stats" aria-label="핵심 특징">
+        <li><strong>3단계</strong><span>평균임금·재직일수·근속연수</span></li>
+        <li><strong>퇴직소득세</strong><span>2023년 이후 개정 체계</span></li>
+        <li><strong>IRP</strong><span>이연 vs 일시수령</span></li>
+      </ul>
+    </section>
+
+    <section class="landing-block">
+      <p class="eyebrow">FREE PREVIEW</p>
+      <h2 class="section-title">무료로 바로 열리는 것</h2>
+      <ol class="free-list">
+        <li>
+          <span class="free-list__num">01</span>
+          <div><strong>예상 퇴직금 (세전 · 세후 추정)</strong><p>퇴사 전 3개월 평균임금으로 계산한 세전 퇴직금과 퇴직소득세를 뺀 세후 금액을 바로 보여드립니다.</p></div>
+        </li>
+        <li>
+          <span class="free-list__num">02</span>
+          <div><strong>미사용 연차수당</strong><p>1일 통상임금(월 급여 ÷ 209 × 8) × 미사용 연차 일수로 연차수당과 퇴직금 합계를 계산합니다.</p></div>
+        </li>
+        <li>
+          <span class="free-list__num">03</span>
+          <div><strong>퇴사 전 핵심 체크 1~2개</strong><p>내 입력값에 맞춰 꼭 확인할 체크만 골라 보여드립니다. 연차 정산, 평균임금 기준 등.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="landing-block">
+      <p class="eyebrow">FULL REPORT · 4 CHAPTERS</p>
+      <h2 class="section-title">퇴직 정산 리포트에 담기는 것</h2>
+      <div class="chapter-grid">
+        <article class="chapter-card">
+          <span class="chapter-card__num">01</span>
+          <h3>퇴직금 계산 분해</h3>
+          <p>3개월 임금총액, 상여금 가산, 1일 평균임금과 통상임금 비교, 재직일수까지 한 줄씩</p>
+        </article>
+        <article class="chapter-card">
+          <span class="chapter-card__num">02</span>
+          <h3>퇴직소득세 절세 시뮬레이션</h3>
+          <p>일시금으로 받을 때와 IRP로 이연해 연금으로 받을 때의 감면 혜택을 세액으로 비교</p>
+        </article>
+        <article class="chapter-card">
+          <span class="chapter-card__num">03</span>
+          <h3>이직 시 연말정산 · 건강보험</h3>
+          <p>중도정산 합산, 지역가입자 전환과 임의계속가입, 5월 종합소득세, 실업급여까지</p>
+        </article>
+        <article class="chapter-card">
+          <span class="chapter-card__num">04</span>
+          <h3>평균임금 합법 체크리스트</h3>
+          <p>퇴사 직전 3개월 평균임금을 제대로 받기 위한 8가지 확인 항목</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-block">
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2 class="section-title">이렇게 진행됩니다</h2>
+      <ol class="steps">
+        <li><span>1</span><div><strong>입사일 · 퇴사일 · 월 급여 입력</strong><p>입사일과 퇴사(예정)일, 월 급여만 넣으면 됩니다. 상여금과 미사용 연차 일수는 선택이에요. 30초면 충분합니다.</p></div></li>
+        <li><span>2</span><div><strong>평균임금 · 퇴직소득세 계산</strong><p>퇴사 전 3개월 평균임금과 통상임금을 비교하고, 2023년 이후 개정된 퇴직소득세 체계로 브라우저 안에서 바로 계산합니다.</p></div></li>
+        <li><span>3</span><div><strong>무료 결과 확인 → 가이드북 PDF</strong><p>예상 퇴직금과 연차수당을 먼저 확인하고, 4챕터를 표와 체크리스트로 정리한 퇴직금 가이드북 PDF로 이어서 챙겨 보세요.</p></div></li>
+      </ol>
+    </section>
+
+    <footer class="footer">
+      <p class="footer__brand">월급줍줍 랩 <span>· 2027 퇴직 정산 리포트</span></p>
+      <p class="footer__disc">본 서비스는 근로기준법·근로자퇴직급여 보장법과 2023년 이후 퇴직소득세 체계를 바탕으로 한 참고용 추정 시뮬레이터이며, 노무·세무·법률 자문이나 신고 대행을 대신하지 않습니다. 실제 퇴직금·세액은 회사 규정·급여 항목·근속 기간·공단 고지에 따라 달라질 수 있습니다.</p>
+      <p class="footer__privacy">입력하신 정보는 브라우저에서만 계산되며 서버로 전송·저장되지 않습니다.</p>
+    </footer>
+  </main>
+
+  <!-- ══════════ 2. 입력 폼 ══════════ -->
+  <section id="view-form" class="view" hidden>
+    <div class="form-head">
+      <button type="button" class="back-link" data-go-landing>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        처음으로
+      </button>
+      <p class="eyebrow">STEP 01 · SEVERANCE</p>
+      <h2 class="section-title">재직 기간과<br>월 급여만 알려주세요</h2>
+      <p class="form-sub">모든 계산은 브라우저 안에서만 이루어집니다. 이름·연락처·회사명은 받지 않습니다.</p>
+    </div>
+
+    <form id="severance-form" novalidate autocomplete="off">
+      <!-- 1. 재직 기간 -->
+      <div class="field-block" id="block-date">
+        <span class="field__label--sub">재직 기간 <span class="opt">필수</span></span>
+        <div class="date-grid">
+          <label class="date-field" for="hire-date">
+            <span>입사일</span>
+            <input class="date-input" id="hire-date" name="hire-date" type="date" min="1980-01-01" max="2035-12-31">
+          </label>
+          <label class="date-field" for="leave-date">
+            <span>퇴사(예정)일 · 마지막 근무일</span>
+            <input class="date-input" id="leave-date" name="leave-date" type="date" min="1980-01-01" max="2035-12-31">
+          </label>
+        </div>
+        <p class="hint">퇴사일은 마지막으로 근무하는 날을 넣어주세요. 예: 2027년 1월 31일에 퇴사하면 2027-01-31. 1년 이상 재직해야 법정 퇴직금이 발생합니다.</p>
+      </div>
+
+      <!-- 2. 월 급여 -->
+      <div class="field-block" id="block-salary">
+        <label class="field__label" for="salary">월 급여 (세전 · 기본급 + 정기수당) <span class="opt">필수</span></label>
+        <div class="input-row">
+          <input class="input" id="salary" name="salary" type="text" inputmode="numeric" placeholder="예: 400" aria-describedby="salary-hint">
+          <span class="unit">만 원</span>
+        </div>
+        <div class="chips" id="salary-chips" aria-label="월 급여 빠른 선택">
+          <button type="button" class="chip" data-val="250">250만</button>
+          <button type="button" class="chip" data-val="300">300만</button>
+          <button type="button" class="chip" data-val="350">350만</button>
+          <button type="button" class="chip" data-val="400">400만</button>
+          <button type="button" class="chip" data-val="500">500만</button>
+          <button type="button" class="chip" data-val="600">600만</button>
+        </div>
+        <p class="hint" id="salary-hint">최근 3개월 월 급여가 같다고 가정합니다. 수당(직책·직무 등)이 매달 나온다면 포함해서 넣어주세요. 통상임금은 월 급여 ÷ 209시간 × 8시간으로 계산합니다.</p>
+        <p class="form-error" id="salary-error" role="alert" hidden></p>
+      </div>
+
+      <!-- 3. 연간 상여금 -->
+      <div class="field-block" id="block-bonus">
+        <label class="field__label" for="annual-bonus">최근 1년간 상여금 · 성과급 총액 <span class="opt">선택</span></label>
+        <div class="input-row">
+          <input class="input" id="annual-bonus" name="annual-bonus" type="text" inputmode="numeric" placeholder="없으면 비워 두세요" aria-describedby="bonus-hint">
+          <span class="unit">만 원</span>
+        </div>
+        <p class="hint" id="bonus-hint">정기 상여금은 지급기준일 전 1년 지급액의 3/12을 3개월 임금총액에 더합니다. 정기 상여가 없다면 비워 두세요.</p>
+      </div>
+
+      <!-- 4. 미사용 연차 -->
+      <div class="field-block">
+        <div class="stepper-row">
+          <div class="stepper-row__text">
+            <span class="field__label--sub" id="leave-label">미사용 연차 일수 <span class="opt">선택</span></span>
+            <span class="hint">1일 통상임금 × 미사용 일수 = 연차수당 (근로소득 과세)</span>
+          </div>
+          <div class="stepper" role="group" aria-labelledby="leave-label">
+            <button type="button" class="stepper__btn" id="leave-minus" aria-label="미사용 연차 줄이기">−</button>
+            <span class="stepper__val" id="leave-val" aria-live="polite">5</span>
+            <button type="button" class="stepper__btn" id="leave-plus" aria-label="미사용 연차 늘리기">+</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      <button type="submit" class="btn btn-primary btn--block btn--submit" id="submit-btn">
+        내 퇴직금 · 연차수당 계산하기
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="form-note">입력하신 정보는 브라우저에서만 계산되며 서버로 전송·저장되지 않습니다.</p>
+    </form>
+  </section>
+
+  <!-- ══════════ 3. 로딩 ══════════ -->
+  <section id="view-loading" class="view view--loading" hidden aria-live="polite">
+    <div class="loader">
+      <div class="loader__ring" aria-hidden="true">
+        <svg viewBox="0 0 160 160" width="150" height="150">
+          <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(216,184,124,.16)" stroke-width="1"/>
+          <circle class="loader__arc" cx="80" cy="80" r="70" fill="none" stroke="#D8B87C" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="120 320"/>
+          <circle cx="80" cy="80" r="40" fill="none" stroke="rgba(216,184,124,.6)" stroke-width="1.4"/>
+          <text x="80" y="91" text-anchor="middle" font-family="'Noto Serif KR','Noto Serif CJK KR',serif" font-size="30" fill="#F1DFB8">₩</text>
+        </svg>
+      </div>
+      <p class="eyebrow">CALCULATING</p>
+      <h2 class="section-title loader__title">퇴직금과 연차수당을 계산하는 중</h2>
+      <ul class="loader__steps" id="loader-steps">
+        <li data-step="0"><span class="loader__dot"></span>재직일수와 퇴사 전 3개월 산정기간 계산</li>
+        <li data-step="1"><span class="loader__dot"></span>평균임금과 통상임금 비교</li>
+        <li data-step="2"><span class="loader__dot"></span>근속연수공제·환산급여공제로 퇴직소득세 계산</li>
+        <li data-step="3"><span class="loader__dot"></span>미사용 연차수당 · IRP 이연 절감액 계산</li>
+      </ul>
+      <div class="loader__bar"><span id="loader-progress"></span></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. 결과 ══════════ -->
+  <section id="view-result" class="view view--result" hidden>
+    <div id="result-content"></div>
+  </section>
+</div>
+
+<!-- ══════════ 상단 고정 CTA ══════════ -->
+<div class="top-cta" id="top-cta" hidden>
+  <div class="top-cta__txt">
+    <strong>2027 퇴직금 · 연차수당 · 퇴직소득세 가이드북 PDF</strong>
+    <span>오픈 특가 990원 · <s>정가 9,900원</s></span>
+  </div>
+  <button type="button" class="btn btn-primary btn--sm" data-open-paywall>가이드북 보기</button>
+</div>
+
+<!-- ══════════ 하단 고정 CTA ══════════ -->
+<div class="bottom-cta" id="bottom-cta" hidden>
+  <button type="button" class="btn btn-primary btn--cta" data-open-paywall>
+    <span class="btn--cta__main">2027 퇴직금 · 연차수당 · 퇴직소득세 가이드북 PDF</span>
+    <span class="btn--cta__sub">오픈 특가 990원 · <s>정가 9,900원</s></span>
+  </button>
+</div>
+
+<!-- ══════════ 결제 시트 ══════════ -->
+<div class="sheet-backdrop" id="sheet-backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" id="sheet">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <button type="button" class="sheet__close" id="sheet-close" aria-label="닫기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="eyebrow">2027 퇴직금 가이드북</p>
+    <h3 class="sheet__title" id="sheet-title">2027 퇴직금 · 연차수당 ·<br>퇴직소득세 가이드북</h3>
+    <ul class="sheet__list">
+      <li><span>01</span>퇴직금 계산 분해 · 평균임금·통상임금 비교 · 1년 근속당 퇴직금</li>
+      <li><span>02</span>퇴직소득세 절세 · IRP 이연 vs 일시수령 (감면 70·60·50%)</li>
+      <li><span>03</span>이직 시 연말정산 · 건강보험 정산 · 5월 종합소득세 · 실업급여</li>
+      <li><span>04</span>퇴사 직전 3개월 평균임금 합법 체크리스트 8가지</li>
+    </ul>
+    <div class="sheet__price">
+      <div><span>오픈 특가 · 90% 할인</span><s>정가 9,900원</s></div>
+      <strong>990<span>원</span></strong>
+    </div>
+    <a class="btn btn-primary btn--block" id="sheet-pay" href="https://www.latpeed.com/products/ljcF3" target="_blank" rel="noopener noreferrer" style="text-decoration:none">오픈 특가 990원으로 결제하기</a>
+    <p class="sheet__note">오픈 특가 990원 결제 페이지로 이동합니다. 결제 후 PDF 8쪽 가이드북을 바로 받을 수 있어요.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/engine.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

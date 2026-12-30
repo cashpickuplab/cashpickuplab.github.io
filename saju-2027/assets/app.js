@@ -538,7 +538,7 @@
         (locked ? '<span class="lock-badge" id="lock-badge">' + ICON_LOCK + ' 잠금 상태</span>' : '<span class="lock-badge" id="lock-badge">전체 열람 중</span>') +
       '</div>' +
       '<h3 class="section-title">정밀 리포트</h3>' +
-      '<p class="premium-head__sub">' + esc(inp.topicLabel) + ' 궁금증에 맞춰 네 챕터를 정리했습니다. ' + (locked ? '2027년 오행별 흐름과 12개월 체크리스트는 오픈 특가 3,900원 가이드북 PDF에서도 정리해 볼 수 있습니다.' : '네 챕터와 12개월 캘린더가 모두 열려 있습니다.') + '</p>' +
+      '<p class="premium-head__sub">' + esc(inp.topicLabel) + ' 궁금증에 맞춰 네 챕터를 정리했습니다. ' + (locked ? '2027년 오행별 흐름과 12개월 체크리스트는 오픈 특가 1,900원 가이드북 PDF에서도 정리해 볼 수 있습니다.' : '네 챕터와 12개월 캘린더가 모두 열려 있습니다.') + '</p>' +
     '</div>';
 
     html += '<div class="premium-list">' +
@@ -570,7 +570,7 @@
   }
   function onSheetPay(e) {
     closeSheet();
-    showToast('오픈 특가 3,900원 결제 페이지로 이동합니다.');
+    showToast('오픈 특가 1,900원 결제 페이지로 이동합니다.');
     if (!(e && e.target && e.target.closest && e.target.closest('a[href]'))) {
       window.open(PRODUCT_URL, '_blank', 'noopener');
     }

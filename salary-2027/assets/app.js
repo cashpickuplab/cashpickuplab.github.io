@@ -488,7 +488,7 @@
   function closeSheet() { $('#sheet-backdrop').hidden = true; }
   function onSheetPay(e) {
     closeSheet();
-    showToast('오픈 특가 1,900원 결제 페이지로 이동합니다.');
+    showToast('오픈 특가 990원 결제 페이지로 이동합니다.');
     if (!(e && e.target && e.target.closest && e.target.closest('a[href]'))) {
       window.open(PRODUCT_URL, '_blank', 'noopener');
     }
