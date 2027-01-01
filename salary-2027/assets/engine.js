@@ -45,9 +45,9 @@
     childrenMax: 5,
     // 세액공제
     standardTaxCredit: 70000,
-    childCreditOne: 150000,
-    childCreditTwo: 300000,
-    childCreditThreePlusPerChild: 300000,
+    childCreditOne: 250000,
+    childCreditTwo: 550000,
+    childCreditThreePlusPerChild: 400000,
     // N잡
     sideExpenseRate: 0.60,
     businessWithholdingRate: 0.033,
@@ -143,7 +143,7 @@
     return Math.floor(Math.min(c, limit));
   }
 
-  /** 자녀세액공제 — 1명 15만 · 2명 30만 · 3명 이상 30만 + 1명당 30만 */
+  /** 자녀세액공제 — 2026년 귀속 개정: 1명 25만 · 2명 55만 · 3명 이상 55만 + 1명당 40만 */
   function childTaxCredit(children) {
     var n = Math.max(0, Math.floor(Number(children) || 0));
     if (n <= 0) return 0;
@@ -418,7 +418,7 @@
       items: [
         { key: 'pension', title: '연금저축 · IRP 세액공제', detail: '연 900만 원 납입 시 ' + comma(pensionFullCredit) + '원 세액공제 (총급여 5,500만 원 이하 16.5% / 초과 13.2%)', amount: pensionFullCredit },
         { key: 'rent', title: '월세 세액공제', detail: rentEligible ? '무주택 세대주 · 총급여 8,000만 원 이하 · 연 월세 최대 1,000만 원 × ' + Math.round(rentRate * 100) + '% = ' + comma(rentMaxCredit) + '원' : '총급여 8,000만 원 초과로 월세 세액공제 대상이 아닙니다', amount: rentMaxCredit },
-        { key: 'child', title: '자녀세액공제', detail: inp.children > 0 ? '자녀 ' + inp.children + '명 기준 ' + comma(c.childCr) + '원 (이미 세액에 반영됨)' : '자녀가 있으면 1명 15만 원부터 세액공제', amount: c.childCr },
+        { key: 'child', title: '자녀세액공제', detail: inp.children > 0 ? '자녀 ' + inp.children + '명 기준 ' + comma(c.childCr) + '원 (이미 세액에 반영됨)' : '자녀가 있으면 1명 25만 원부터 세액공제', amount: c.childCr },
         { key: 'medical', title: '의료비 · 기부금 · 보장성보험', detail: '총급여 3% 초과 의료비 15% · 기부금 15% · 보장성보험 연 100만 원 한도 12% 세액공제 — 홈택스 연말정산 미리보기에서 확인하세요', amount: 0 }
       ]
     };
